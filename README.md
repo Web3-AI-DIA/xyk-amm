@@ -1,11 +1,42 @@
-<div align="center">
+# XYK_AMM
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+A production-ready implementation of a Constant-Product Market Maker (CPMM) written in Solidity.
 
-  <h1>Built with AI Studio</h2>
+## Project Overview
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+This project provides a robust, gas-optimized implementation of an `x * y = k` constant-product AMM.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## How it Works
 
-</div>
+The AMM uses the `x * y = k` invariant, ensuring liquidity depth proportional to the geometric mean.
+
+- **Constant Product Math**: `reserveA * reserveB = k`.
+- **Fee Model**: A 0.3% fee is deducted from swaps to incentivize liquidity providers.
+- **Slippage Protection**: Handled by passing `amountMin` parameters in swap functions.
+- **TWAP Explanation**: Time-Weighted Average Price ensures accurate pricing against oracle manipulation.
+
+## Setup Instructions
+
+1. Install [Foundry](https://book.getfoundry.sh/).
+2. Clone this repository.
+3. Run `forge install` to install dependencies.
+
+## Test Instructions
+
+Run the test suite using Foundry:
+```bash
+forge test
+```
+
+## Deployment Instructions
+
+Deploy the contracts using the provided scripts:
+```bash
+forge script script/Deploy.s.sol --rpc-url <YOUR_RPC_URL> --private-key <YOUR_PRIVATE_KEY> --broadcast
+```
+
+## Contracts
+
+- `AMM.sol`: Core AMM logic.
+- `LPToken.sol`: ERC-20 Liquidity Provider token.
+- `Math.sol`: Library for fixed-point math and invariants.
